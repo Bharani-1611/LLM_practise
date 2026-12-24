@@ -14,7 +14,7 @@ result = client.responses.create(
 print(result.output_text)
 
 result = client.responses.create(
-    model="openrouter/free",
+    model="openrouter/free", 
     instructions= "you are an helpfull assistant",
     input=[
         {"role":"user","content":"My name is bharani"},
@@ -26,21 +26,21 @@ print(result.output_text)
 #system prompt,temperature,max_tokens
 result= client.responses.create(
     model="openrouter/free",
-    instructions="you are the helpfull assistant who make jokes.",
-    input= "what is the square root of 49?",
-    temperature=0.1,
+    instructions="you are the helpfull assistant,who give clear and brief answers.",
+    input= "explain the OOP concept in python?",
+    temperature=0.6,
     max_output_tokens=50
 
-)
+)     
 print(result.output_text)
-print(f"input token:{result.usage.input_tokens}")
-print(f"output token:{result.usage.output_tokens}")
-print(f"total token:{result.usage.total_tokens}")
-
+print(f"input tokens:{result.usage.input_tokens}")
+print(f"output tokens:{result.usage.output_tokens}")
+print(f"total tokens:{result.usage.total_tokens}")
 stream = client.responses.create(
     model="openrouter/free",
     instructions="you are the helpfull assistant.",
     input="tell me an shot story about robot",
+    max_output_tokens=700,
     stream=True
 
 
